@@ -162,6 +162,71 @@
         linear-gradient(180deg, #eacff0 0%, #f7d8d2 52%, #fae9cb 100%);
       box-shadow: 0 24px 70px rgba(104, 72, 111, .14), inset 0 1px rgba(255, 255, 255, .9);
     }
+    .scene:focus-visible { outline: 3px solid rgba(255, 220, 147, .9); outline-offset: 3px; }
+
+    .wish-constellation {
+      position: absolute;
+      z-index: 3;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+    .wish-constellation polyline {
+      fill: none;
+      stroke: rgba(255, 247, 211, .96);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 6px rgba(255, 227, 151, .95));
+    }
+    .wish-constellation circle {
+      fill: #fff8d8;
+      filter: drop-shadow(0 0 5px rgba(255, 224, 142, .95));
+    }
+    .wish-constellation.formed polyline {
+      stroke-dasharray: var(--line-length);
+      stroke-dashoffset: var(--line-length);
+      animation: constellationDraw 1s ease-out forwards;
+    }
+    .wish-constellation.formed circle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: constellationTwinkle 1.4s ease-in-out infinite alternate;
+    }
+    .sky-hint {
+      position: absolute;
+      z-index: 8;
+      top: 14px;
+      left: 14px;
+      padding: 8px 11px;
+      border: 1px solid rgba(255, 255, 255, .72);
+      border-radius: 99px;
+      background: rgba(255, 250, 243, .68);
+      color: #705b75;
+      box-shadow: 0 4px 14px rgba(99, 69, 104, .08);
+      font-size: 11px;
+      line-height: 1.4;
+      backdrop-filter: blur(7px);
+      pointer-events: none;
+    }
+    .spark-burst {
+      position: absolute;
+      z-index: 7;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+    .spark-burst span {
+      position: absolute;
+      top: 0;
+      left: 0;
+      color: var(--spark-color);
+      font-size: 15px;
+      text-shadow: 0 0 10px currentColor;
+      animation: sparkLaunch .9s cubic-bezier(.15, .75, .3, 1) both;
+    }
 
     .moon {
       position: absolute;
@@ -915,6 +980,12 @@
       to { transform: translateX(-46%) rotate(5deg) scale(1.08); }
     }
     @keyframes skyTwinkle { from { opacity: .35; } to { opacity: 1; } }
+    @keyframes constellationDraw { to { stroke-dashoffset: 0; } }
+    @keyframes constellationTwinkle { from { transform: scale(.8); opacity: .72; } to { transform: scale(1.35); opacity: 1; } }
+    @keyframes sparkLaunch {
+      from { transform: translate(-50%, -50%) rotate(var(--angle)) translateY(0) scale(.25); opacity: 1; }
+      to { transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-30px) scale(1.15); opacity: 0; }
+    }
     @keyframes appleBob { 0%, 100% { margin-top: 0; } 50% { margin-top: -7px; } }
     @keyframes searchPulse {
       from { opacity: .72; filter: drop-shadow(0 0 3px rgba(255, 219, 131, .35)); transform: scale(.93); }
@@ -995,9 +1066,14 @@
       <p class="subtitle">收集祝福、摘下苹果；也别错过天上偶尔划过的流星</p>
     </header>
 
-    <section class="scene" aria-label="苹果星球的圣诞绘本场景：找星星、摘苹果、向月亮许愿">
+    <section class="scene" aria-label="苹果星球的圣诞绘本场景：找星星、摘苹果、向月亮许愿、轻点夜空连成星座" aria-describedby="skyHint" tabindex="0">
       <button class="moon" id="moonWish" type="button" aria-label="点月亮许一个愿"></button>
       <div class="moon-message" id="moonMessage" aria-live="polite"></div>
+      <svg class="wish-constellation" id="wishConstellation" aria-hidden="true" focusable="false">
+        <polyline id="constellationLine"></polyline>
+        <g id="constellationNodes"></g>
+      </svg>
+      <div class="sky-hint" id="skyHint" aria-live="polite" aria-atomic="true">✧ 轻点夜空，收集星火 <span id="skyCount">0/5</span></div>
       <i class="sky-star s1" aria-hidden="true"></i>
       <i class="sky-star s2" aria-hidden="true"></i>
       <i class="sky-star s3" aria-hidden="true"></i>
@@ -1292,6 +1368,11 @@
   <script>
     const canvas = document.querySelector(".snow");
     const ctx = canvas.getContext("2d");
+    const sceneElement = document.querySelector(".scene");
+    const constellation = document.querySelector("#wishConstellation");
+    const constellationLine = document.querySelector("#constellationLine");
+    const constellationNodes = document.querySelector("#constellationNodes");
+    const skyCount = document.querySelector("#skyCount");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const starWishes = [
       "愿你心有暖阳，走过的每个冬天都有人惦念。",
@@ -1318,6 +1399,7 @@
     let giftStep = 0;
     let giftEnjoyed = false;
     let moonMessageTimer;
+    let constellationPoints = [];
 
     function resizeCanvas() {
       const ratio = Math.min(window.devicePixelRatio || 1, 2);
@@ -1460,6 +1542,67 @@
       gain.connect(audioContext.destination);
       oscillator.start();
       oscillator.stop(audioContext.currentTime + .45);
+    }
+
+    function resetConstellation() {
+      constellationPoints = [];
+      constellationLine.removeAttribute("points");
+      constellationLine.style.removeProperty("--line-length");
+      constellationNodes.replaceChildren();
+      constellation.classList.remove("formed");
+      skyCount.textContent = "0/5";
+    }
+
+    function createSparkBurst(x, y) {
+      const burst = document.createElement("span");
+      const colors = ["#fff4c9", "#ffe29a", "#f7d8ed", "#ffffff"];
+      burst.className = "spark-burst";
+      burst.style.left = `${x}px`;
+      burst.style.top = `${y}px`;
+      for (let index = 0; index < 8; index += 1) {
+        const spark = document.createElement("span");
+        spark.textContent = index % 2 ? "✧" : "✦";
+        spark.style.setProperty("--angle", `${index * 45}deg`);
+        spark.style.setProperty("--spark-color", colors[index % colors.length]);
+        burst.append(spark);
+      }
+      sceneElement.append(burst);
+      window.setTimeout(() => burst.remove(), 1000);
+    }
+
+    function addConstellationPoint(x, y) {
+      if (constellationPoints.length === 5) resetConstellation();
+      const bounds = sceneElement.getBoundingClientRect();
+      const point = {
+        x: Math.min(Math.max(8, x), bounds.width - 8),
+        y: Math.min(Math.max(8, y), bounds.height - 8)
+      };
+      constellationPoints.push(point);
+      createSparkBurst(point.x, point.y);
+      skyCount.textContent = `${constellationPoints.length}/5`;
+      if (constellationPoints.length < 5) return;
+
+      const closedPath = [...constellationPoints, constellationPoints[0]]
+        .map(({ x: pointX, y: pointY }) => `${pointX},${pointY}`)
+        .join(" ");
+      constellationLine.setAttribute("points", closedPath);
+      constellationLine.style.setProperty("--line-length", `${constellationLine.getTotalLength()}px`);
+      constellationPoints.forEach(({ x: pointX, y: pointY }, index) => {
+        const node = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        node.setAttribute("cx", String(pointX));
+        node.setAttribute("cy", String(pointY));
+        node.setAttribute("r", index === 0 ? "4" : "2.8");
+        constellationNodes.append(node);
+      });
+      constellation.classList.add("formed");
+      toast("星火连成了「苹果星座」！愿你的新年，心愿皆有回响 ✨");
+      chime();
+    }
+
+    function resizeConstellation() {
+      const bounds = sceneElement.getBoundingClientRect();
+      constellation.setAttribute("viewBox", `0 0 ${bounds.width} ${bounds.height}`);
+      resetConstellation();
     }
 
     function setProgress(blessing = "") {
@@ -1632,6 +1775,7 @@
       applesFound = 0;
       giftStep = 0;
       giftEnjoyed = false;
+      resetConstellation();
       document.querySelectorAll(".orchard-apple").forEach((apple) => {
         apple.classList.remove("picked");
         apple.setAttribute("aria-pressed", "false");
@@ -1655,6 +1799,23 @@
       toast("星星已归位，新的奇遇开始啦");
     });
 
+    sceneElement.addEventListener("click", (event) => {
+      if (event.target instanceof Element && event.target.closest("button")) return;
+      const bounds = sceneElement.getBoundingClientRect();
+      addConstellationPoint(event.clientX - bounds.left, event.clientY - bounds.top);
+    });
+
+    sceneElement.addEventListener("keydown", (event) => {
+      if (event.target !== sceneElement || (event.key !== "Enter" && event.key !== " ")) return;
+      event.preventDefault();
+      const bounds = sceneElement.getBoundingClientRect();
+      const positions = [
+        [.18, .18], [.78, .2], [.31, .34], [.71, .4], [.5, .25]
+      ];
+      const [x, y] = positions[constellationPoints.length % positions.length];
+      addConstellationPoint(bounds.width * x, bounds.height * y);
+    });
+
     document.querySelector("#snowToggle").addEventListener("click", (event) => {
       snowEnabled = !snowEnabled;
       meteors = [];
@@ -1673,6 +1834,8 @@
     });
 
     window.addEventListener("resize", resizeCanvas);
+    window.addEventListener("resize", resizeConstellation);
+    resizeConstellation();
     resizeCanvas();
     drawSnow();
   </script>
