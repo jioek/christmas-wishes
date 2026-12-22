@@ -150,8 +150,8 @@
       position: relative;
       isolation: isolate;
       width: min(100%, 980px);
-      height: clamp(430px, 57vh, 560px);
-      min-height: 430px;
+      height: clamp(610px, 68vh, 690px);
+      min-height: 610px;
       margin: 14px auto 0;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, .72);
@@ -386,8 +386,8 @@
       z-index: 2;
       bottom: 17px;
       left: 50%;
-      width: 340px;
-      height: 480px;
+      width: 420px;
+      height: 593px;
       filter: drop-shadow(0 15px 19px rgba(9, 29, 33, .35));
       transform: translateX(-50%);
     }
@@ -405,6 +405,7 @@
       overflow: visible;
       pointer-events: none;
     }
+    .tree-lights { overflow: visible; }
     .tree-body {
       fill: url("#pineGradient");
       stroke: rgba(18, 54, 45, .6);
@@ -413,31 +414,36 @@
     }
     .branch-line {
       fill: none;
-      stroke: rgba(180, 207, 162, .27);
-      stroke-width: 2.4;
+      stroke: rgba(198, 221, 175, .38);
+      stroke-width: 3;
       stroke-linecap: round;
     }
     .snow-cap {
       fill: none;
-      stroke: rgba(240, 247, 235, .78);
-      stroke-width: 4;
+      stroke: rgba(255, 252, 240, .9);
+      stroke-width: 5;
       stroke-linecap: round;
+      filter: drop-shadow(0 1px 2px rgba(255, 255, 255, .4));
     }
     .string {
       fill: none;
-      stroke: rgba(245, 204, 129, .78);
-      stroke-width: 1.8;
+      stroke: rgba(255, 218, 145, .92);
+      stroke-width: 2.4;
       stroke-linecap: round;
-      filter: drop-shadow(0 0 4px rgba(255, 209, 126, .56));
+      filter: drop-shadow(0 0 6px rgba(255, 209, 126, .78));
     }
     .bulb {
       fill: #ffe3a2;
-      filter: drop-shadow(0 0 5px #ffd478);
+      filter: drop-shadow(0 0 7px #ffd478);
       transform-box: fill-box;
       transform-origin: center;
-      animation: bulbGlow 1.9s ease-in-out infinite alternate;
+      animation: bulbGlow 1.45s ease-in-out infinite alternate;
     }
     .bulb:nth-of-type(2n) { animation-delay: -1s; }
+    .bauble-string { stroke: rgba(250, 225, 180, .78); stroke-width: 1.4; }
+    .bauble-cap { fill: #f3d9a1; stroke: rgba(83, 67, 55, .4); stroke-width: .8; }
+    .bauble { stroke: rgba(255, 248, 224, .9); stroke-width: 1.4; }
+    .bauble-glint { fill: rgba(255, 255, 255, .82); }
 
     .topper {
       position: absolute;
@@ -929,12 +935,12 @@
       .icon-button { min-width: 34px; height: 34px; padding: 0 9px; }
       header { margin-top: 16px; }
       .subtitle { font-size: 12px; }
-      .scene { height: min(480px, 55svh); min-height: 410px; margin-top: 12px; border-radius: 22px; }
+      .scene { height: min(520px, 60svh); min-height: 440px; margin-top: 12px; border-radius: 22px; }
       .moon { top: 34px; right: 9%; width: 57px; height: 57px; }
       .moon-message { top: 95px; right: 3%; max-width: 165px; }
       .orchard-apple { width: 39px; height: 39px; font-size: 21px; }
       .cabin { left: 3%; transform: scale(.78); transform-origin: bottom left; }
-      .tree { bottom: 14px; width: 280px; height: 396px; }
+      .tree { bottom: 10px; width: 306px; height: 432px; }
       .find-star { width: 41px; height: 41px; }
       .f1 { top: 30%; left: 34%; }
       .f2 { top: 43%; left: 60%; }
@@ -954,8 +960,8 @@
     @media (max-width: 380px) {
       .season-tag { letter-spacing: .08em; }
       .utility { gap: 5px; }
-      .scene { min-height: 395px; }
-      .tree { width: 260px; height: 368px; }
+      .scene { min-height: 420px; }
+      .tree { width: 286px; height: 404px; }
       .find-star { width: 37px; height: 37px; font-size: 22px; }
       .progress-title { font-size: 12px; }
     }
@@ -979,14 +985,14 @@
       <div class="season-tag">A winter wish for you</div>
       <div class="utility">
         <button class="icon-button" id="soundToggle" type="button" aria-pressed="false" aria-label="开启提示音">♫ 音效关</button>
-        <button class="icon-button" id="snowToggle" type="button" aria-pressed="true" aria-label="暂停飘雪">❄ 飘雪</button>
+        <button class="icon-button" id="snowToggle" type="button" aria-pressed="true" aria-label="暂停飘雪和流星">❄ 飘雪·流星</button>
       </div>
     </div>
 
     <header>
       <p class="kicker">A STORYBOOK APPLE ORBIT</p>
       <h1>苹果星球的圣诞夜</h1>
-      <p class="subtitle">收集祝福、摘下苹果，再亲手打开藏在苹果里的甜蜜</p>
+      <p class="subtitle">收集祝福、摘下苹果；也别错过天上偶尔划过的流星</p>
     </header>
 
     <section class="scene" aria-label="苹果星球的圣诞绘本场景：找星星、摘苹果、向月亮许愿">
@@ -1030,28 +1036,95 @@
             </linearGradient>
           </defs>
           <path class="tree-body" d="M170 29 C158 52 139 71 112 83 C128 87 143 81 157 71 C143 97 120 117 87 132 C108 136 128 127 145 113 C126 146 96 171 55 191 C81 195 108 184 131 166 C108 201 70 231 25 251 C61 256 97 240 129 214 C100 252 63 286 14 317 C56 321 102 303 139 269 C120 293 94 319 64 342 L143 342 L148 406 L192 406 L197 342 L276 342 C246 319 220 293 201 269 C238 303 284 321 326 317 C277 286 240 252 211 214 C243 240 279 256 315 251 C270 231 232 201 209 166 C232 184 259 195 285 191 C244 171 214 146 195 113 C212 127 232 136 253 132 C220 117 197 97 183 71 C197 81 212 87 228 83 C201 71 182 52 170 29Z"></path>
-          <path class="branch-line" d="M166 70 C157 100 137 126 108 146 M174 91 C185 123 206 148 236 166 M157 137 C135 174 103 199 68 218 M182 164 C204 198 238 223 275 241 M148 212 C121 250 88 279 48 303 M189 246 C215 278 246 300 281 315"></path>
-          <path class="snow-cap" d="M137 91 Q148 93 157 84 M99 145 Q119 150 134 137 M63 219 Q88 224 110 208 M47 304 Q77 307 101 291 M203 137 Q222 150 243 145 M229 209 Q251 223 274 219 M240 290 Q265 306 293 302"></path>
+          <path class="branch-line" d="M166 70 C157 100 137 126 108 146 M174 91 C185 123 206 148 236 166 M157 137 C135 174 103 199 68 218 M182 164 C204 198 238 223 275 241 M148 212 C121 250 88 279 48 303 M189 246 C215 278 246 300 281 315 M159 107 C147 130 134 145 116 159 M183 190 C203 216 226 231 250 243 M137 237 C115 265 92 284 68 299"></path>
+          <path class="snow-cap" d="M137 91 Q148 93 157 84 M99 145 Q119 150 134 137 M63 219 Q88 224 110 208 M47 304 Q77 307 101 291 M203 137 Q222 150 243 145 M229 209 Q251 223 274 219 M240 290 Q265 306 293 302 M112 159 Q124 159 136 151 M213 184 Q228 195 242 198 M88 250 Q105 251 119 240 M196 278 Q214 289 230 291"></path>
           <path d="M150 406 H190 L200 455 H140Z" fill="url(#trunkGradient)"></path>
           <path d="M159 411 L153 448 M176 410 L181 451" stroke="rgba(255,228,185,.3)" stroke-width="2"></path>
         </svg>
         <svg class="tree-lights" viewBox="0 0 340 480" aria-hidden="true">
+          <defs>
+            <radialGradient id="rubyBauble" cx=".32" cy=".25">
+              <stop offset="0" stop-color="#ffe4c5"></stop>
+              <stop offset=".2" stop-color="#f28c7f"></stop>
+              <stop offset="1" stop-color="#ae3f56"></stop>
+            </radialGradient>
+            <radialGradient id="goldBauble" cx=".3" cy=".25">
+              <stop offset="0" stop-color="#fff5cf"></stop>
+              <stop offset=".25" stop-color="#ffe49a"></stop>
+              <stop offset="1" stop-color="#c88c48"></stop>
+            </radialGradient>
+            <radialGradient id="blueBauble" cx=".3" cy=".25">
+              <stop offset="0" stop-color="#e6f4e3"></stop>
+              <stop offset=".25" stop-color="#95c4bb"></stop>
+              <stop offset="1" stop-color="#477f83"></stop>
+            </radialGradient>
+          </defs>
           <path class="string" d="M106 137 C181 145 239 168 226 198 C213 228 111 231 86 264 C61 297 140 314 220 324 C275 331 247 365 195 381 C153 394 106 406 102 421"></path>
-          <circle class="bulb" cx="123" cy="139" r="3"></circle>
-          <circle class="bulb" cx="158" cy="143" r="3"></circle>
-          <circle class="bulb" cx="195" cy="154" r="3"></circle>
-          <circle class="bulb" cx="225" cy="177" r="3"></circle>
-          <circle class="bulb" cx="210" cy="217" r="3"></circle>
-          <circle class="bulb" cx="166" cy="229" r="3"></circle>
-          <circle class="bulb" cx="119" cy="239" r="3"></circle>
-          <circle class="bulb" cx="81" cy="272" r="3"></circle>
-          <circle class="bulb" cx="112" cy="305" r="3"></circle>
-          <circle class="bulb" cx="161" cy="316" r="3"></circle>
-          <circle class="bulb" cx="213" cy="323" r="3"></circle>
-          <circle class="bulb" cx="231" cy="349" r="3"></circle>
-          <circle class="bulb" cx="188" cy="383" r="3"></circle>
-          <circle class="bulb" cx="140" cy="396" r="3"></circle>
-          <circle class="bulb" cx="101" cy="421" r="3"></circle>
+          <path class="string" d="M77 180 C125 197 180 190 259 222 M49 273 C107 284 203 255 290 280 M66 328 C132 343 207 321 267 346"></path>
+          <circle class="bulb" cx="113" cy="138" r="4"></circle>
+          <circle class="bulb" cx="144" cy="140" r="3.5"></circle>
+          <circle class="bulb" cx="179" cy="148" r="4"></circle>
+          <circle class="bulb" cx="210" cy="160" r="3.5"></circle>
+          <circle class="bulb" cx="230" cy="185" r="4"></circle>
+          <circle class="bulb" cx="215" cy="220" r="4"></circle>
+          <circle class="bulb" cx="188" cy="229" r="3.5"></circle>
+          <circle class="bulb" cx="151" cy="230" r="4"></circle>
+          <circle class="bulb" cx="112" cy="242" r="3.5"></circle>
+          <circle class="bulb" cx="80" cy="270" r="4"></circle>
+          <circle class="bulb" cx="89" cy="295" r="3.5"></circle>
+          <circle class="bulb" cx="125" cy="307" r="4"></circle>
+          <circle class="bulb" cx="165" cy="315" r="3.5"></circle>
+          <circle class="bulb" cx="207" cy="322" r="4"></circle>
+          <circle class="bulb" cx="236" cy="335" r="3.5"></circle>
+          <circle class="bulb" cx="226" cy="355" r="4"></circle>
+          <circle class="bulb" cx="197" cy="382" r="4"></circle>
+          <circle class="bulb" cx="160" cy="393" r="3.5"></circle>
+          <circle class="bulb" cx="121" cy="403" r="4"></circle>
+          <circle class="bulb" cx="103" cy="422" r="3.5"></circle>
+          <g transform="translate(89 171)">
+            <path class="bauble-string" d="M0 -16 V-9"></path><rect class="bauble-cap" x="-5" y="-10" width="10" height="4" rx="1"></rect>
+            <circle class="bauble" r="9" fill="url(#rubyBauble)"></circle><ellipse class="bauble-glint" cx="-3" cy="-3" rx="2" ry="3"></ellipse>
+          </g>
+          <g transform="translate(247 183)">
+            <path class="bauble-string" d="M0 -16 V-9"></path><rect class="bauble-cap" x="-5" y="-10" width="10" height="4" rx="1"></rect>
+            <circle class="bauble" r="9" fill="url(#goldBauble)"></circle><ellipse class="bauble-glint" cx="-3" cy="-3" rx="2" ry="3"></ellipse>
+          </g>
+          <g transform="translate(56 226)">
+            <path class="bauble-string" d="M0 -16 V-9"></path><rect class="bauble-cap" x="-5" y="-10" width="10" height="4" rx="1"></rect>
+            <circle class="bauble" r="9" fill="url(#blueBauble)"></circle><ellipse class="bauble-glint" cx="-3" cy="-3" rx="2" ry="3"></ellipse>
+          </g>
+          <g transform="translate(282 239)">
+            <path class="bauble-string" d="M0 -16 V-9"></path><rect class="bauble-cap" x="-5" y="-10" width="10" height="4" rx="1"></rect>
+            <circle class="bauble" r="9" fill="url(#rubyBauble)"></circle><ellipse class="bauble-glint" cx="-3" cy="-3" rx="2" ry="3"></ellipse>
+          </g>
+          <g transform="translate(123 251)">
+            <path class="bauble-string" d="M0 -16 V-9"></path><rect class="bauble-cap" x="-5" y="-10" width="10" height="4" rx="1"></rect>
+            <circle class="bauble" r="9" fill="url(#goldBauble)"></circle><ellipse class="bauble-glint" cx="-3" cy="-3" rx="2" ry="3"></ellipse>
+          </g>
+          <g transform="translate(230 266)">
+            <path class="bauble-string" d="M0 -16 V-9"></path><rect class="bauble-cap" x="-5" y="-10" width="10" height="4" rx="1"></rect>
+            <circle class="bauble" r="9" fill="url(#blueBauble)"></circle><ellipse class="bauble-glint" cx="-3" cy="-3" rx="2" ry="3"></ellipse>
+          </g>
+          <g transform="translate(72 286)">
+            <path class="bauble-string" d="M0 -16 V-9"></path><rect class="bauble-cap" x="-5" y="-10" width="10" height="4" rx="1"></rect>
+            <circle class="bauble" r="9" fill="url(#rubyBauble)"></circle><ellipse class="bauble-glint" cx="-3" cy="-3" rx="2" ry="3"></ellipse>
+          </g>
+          <g transform="translate(265 296)">
+            <path class="bauble-string" d="M0 -16 V-9"></path><rect class="bauble-cap" x="-5" y="-10" width="10" height="4" rx="1"></rect>
+            <circle class="bauble" r="9" fill="url(#goldBauble)"></circle><ellipse class="bauble-glint" cx="-3" cy="-3" rx="2" ry="3"></ellipse>
+          </g>
+          <g transform="translate(103 329)">
+            <path class="bauble-string" d="M0 -16 V-9"></path><rect class="bauble-cap" x="-5" y="-10" width="10" height="4" rx="1"></rect>
+            <circle class="bauble" r="9" fill="url(#blueBauble)"></circle><ellipse class="bauble-glint" cx="-3" cy="-3" rx="2" ry="3"></ellipse>
+          </g>
+          <g transform="translate(234 331)">
+            <path class="bauble-string" d="M0 -16 V-9"></path><rect class="bauble-cap" x="-5" y="-10" width="10" height="4" rx="1"></rect>
+            <circle class="bauble" r="9" fill="url(#rubyBauble)"></circle><ellipse class="bauble-glint" cx="-3" cy="-3" rx="2" ry="3"></ellipse>
+          </g>
+          <g transform="translate(151 357)">
+            <path class="bauble-string" d="M0 -16 V-9"></path><rect class="bauble-cap" x="-5" y="-10" width="10" height="4" rx="1"></rect>
+            <circle class="bauble" r="9" fill="url(#goldBauble)"></circle><ellipse class="bauble-glint" cx="-3" cy="-3" rx="2" ry="3"></ellipse>
+          </g>
         </svg>
         <button class="topper" id="topper" type="button" aria-label="集齐祝福星星后打开礼物" disabled>★</button>
         <button class="find-star f1" type="button" aria-label="寻找第1颗祝福星星" aria-pressed="false">✦</button>
@@ -1237,6 +1310,8 @@
     let soundEnabled = false;
     let audioContext;
     let flakes = [];
+    let meteors = [];
+    let nextMeteorAt = performance.now() + 1800;
     let toastTimer;
     let found = 0;
     let applesFound = 0;
@@ -1251,27 +1326,100 @@
       canvas.style.width = `${window.innerWidth}px`;
       canvas.style.height = `${window.innerHeight}px`;
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      const amount = Math.min(115, Math.max(34, Math.round(window.innerWidth / 8)));
+      const amount = Math.min(180, Math.max(70, Math.round(window.innerWidth / 7)));
       flakes = Array.from({ length: amount }, () => ({
         x: Math.random() * window.innerWidth,
         y: Math.random() * window.innerHeight,
-        r: Math.random() * 2 + .45,
-        speed: Math.random() * .75 + .3,
-        drift: (Math.random() - .5) * .5,
-        opacity: Math.random() * .55 + .2
+        r: Math.random() * 2.2 + (Math.random() < .14 ? 2 : 1),
+        speed: Math.random() * 1.15 + .45,
+        drift: (Math.random() - .5) * .7,
+        opacity: Math.random() * .38 + .48,
+        crystal: Math.random() < .1,
+        phase: Math.random() * Math.PI * 2
       }));
+      meteors = [];
+      nextMeteorAt = performance.now() + 1800;
     }
 
-    function drawSnow() {
+    function launchMeteor(now) {
+      meteors.push({
+        x: window.innerWidth * (.12 + Math.random() * .78),
+        y: window.innerHeight * (.04 + Math.random() * .28),
+        vx: 9 + Math.random() * 7,
+        vy: 3 + Math.random() * 3.5,
+        tail: 8 + Math.random() * 5,
+        age: 0,
+        lifetime: 42 + Math.random() * 18
+      });
+      nextMeteorAt = now + 6500 + Math.random() * 6500;
+    }
+
+    function drawMeteor(meteor) {
+      const fade = Math.max(0, 1 - meteor.age / meteor.lifetime);
+      const gradient = ctx.createLinearGradient(
+        meteor.x - meteor.vx * meteor.tail,
+        meteor.y - meteor.vy * meteor.tail,
+        meteor.x,
+        meteor.y
+      );
+      gradient.addColorStop(0, "rgba(255,255,255,0)");
+      gradient.addColorStop(.7, `rgba(232,169,202,${fade * .72})`);
+      gradient.addColorStop(1, `rgba(255,255,241,${fade})`);
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(meteor.x - meteor.vx * meteor.tail, meteor.y - meteor.vy * meteor.tail);
+      ctx.lineTo(meteor.x, meteor.y);
+      ctx.strokeStyle = gradient;
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = "round";
+      ctx.shadowColor = "rgba(255, 224, 172, .95)";
+      ctx.shadowBlur = 13;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(meteor.x, meteor.y, 2.2, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,255,245,${fade})`;
+      ctx.fill();
+      ctx.restore();
+      meteor.x += meteor.vx;
+      meteor.y += meteor.vy;
+      meteor.age += 1;
+    }
+
+    function drawSnow(now = 0) {
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
       if (snowEnabled) {
         for (const flake of flakes) {
-          ctx.beginPath();
-          ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 249, 235, ${flake.opacity})`;
-          ctx.fill();
+          ctx.save();
+          ctx.globalAlpha = flake.opacity * (.82 + Math.sin(now / 600 + flake.phase) * .18);
+          ctx.shadowColor = "rgba(133, 100, 153, .7)";
+          ctx.shadowBlur = flake.r > 2.6 ? 9 : 5;
+          ctx.fillStyle = "#fffdf7";
+          ctx.strokeStyle = "rgba(255, 255, 255, .94)";
+          ctx.lineWidth = .9;
+          if (flake.crystal) {
+            ctx.translate(flake.x, flake.y);
+            ctx.rotate(now / 2600 + flake.phase);
+            ctx.beginPath();
+            for (let arm = 0; arm < 6; arm += 1) {
+              const angle = arm * Math.PI / 3;
+              const dx = Math.cos(angle) * flake.r * 1.65;
+              const dy = Math.sin(angle) * flake.r * 1.65;
+              ctx.moveTo(0, 0);
+              ctx.lineTo(dx, dy);
+              ctx.moveTo(dx * .58, dy * .58);
+              ctx.lineTo(dx * .36 - dy * .24, dy * .36 + dx * .24);
+              ctx.moveTo(dx * .58, dy * .58);
+              ctx.lineTo(dx * .36 + dy * .24, dy * .36 - dx * .24);
+            }
+            ctx.stroke();
+          } else {
+            ctx.beginPath();
+            ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
           flake.y += flake.speed;
-          flake.x += flake.drift + Math.sin(flake.y / 62) * .15;
+          flake.x += flake.drift + Math.sin(flake.y / 48 + flake.phase) * .22;
           if (flake.y > window.innerHeight + 4) {
             flake.y = -4;
             flake.x = Math.random() * window.innerWidth;
@@ -1279,6 +1427,11 @@
           if (flake.x < -5) flake.x = window.innerWidth + 5;
           if (flake.x > window.innerWidth + 5) flake.x = -5;
         }
+        if (now >= nextMeteorAt) launchMeteor(now);
+        meteors.forEach(drawMeteor);
+        meteors = meteors.filter((meteor) => meteor.age < meteor.lifetime && meteor.x < window.innerWidth + 80);
+      } else {
+        meteors = [];
       }
       requestAnimationFrame(drawSnow);
     }
@@ -1504,9 +1657,11 @@
 
     document.querySelector("#snowToggle").addEventListener("click", (event) => {
       snowEnabled = !snowEnabled;
-      event.currentTarget.textContent = snowEnabled ? "❄ 飘雪" : "❄ 静雪";
+      meteors = [];
+      if (snowEnabled) nextMeteorAt = performance.now() + 1200;
+      event.currentTarget.textContent = snowEnabled ? "❄ 飘雪·流星" : "❄ 静雪";
       event.currentTarget.setAttribute("aria-pressed", String(snowEnabled));
-      event.currentTarget.setAttribute("aria-label", snowEnabled ? "暂停飘雪" : "恢复飘雪");
+      event.currentTarget.setAttribute("aria-label", snowEnabled ? "暂停飘雪和流星" : "恢复飘雪和流星");
     });
 
     document.querySelector("#soundToggle").addEventListener("click", (event) => {
