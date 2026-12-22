@@ -104,36 +104,57 @@
       filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .3));
     }
 
-    .tree-layer {
+    .tree-art, .tree-lights {
       position: absolute;
-      left: 50%;
-      width: 0;
-      height: 0;
-      transform: translateX(-50%);
-      border-left: solid transparent;
-      border-right: solid transparent;
-      border-bottom: solid #476e5d;
-    }
-    .layer-one { top: 78px; border-left-width: 62px; border-right-width: 62px; border-bottom-width: 105px; }
-    .layer-two { top: 128px; border-left-width: 91px; border-right-width: 91px; border-bottom-width: 126px; border-bottom-color: #3c6555; }
-    .layer-three { top: 184px; border-left-width: 121px; border-right-width: 121px; border-bottom-width: 137px; border-bottom-color: #315746; }
-    .tree-trunk {
-      position: absolute;
-      bottom: 8px;
-      left: 50%;
-      width: 35px;
-      height: 56px;
-      transform: translateX(-50%);
-      border-radius: 3px 3px 7px 7px;
-      background: linear-gradient(90deg, #614637, #87624a, #533d33);
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
     }
 
-    .top-star {
+    .tree-needles {
+      fill: url("#pineGradient");
+      stroke: rgba(15, 48, 38, .45);
+      stroke-width: 1.5;
+      stroke-linejoin: round;
+    }
+
+    .branch-detail {
+      fill: none;
+      stroke: rgba(164, 196, 142, .35);
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+
+    .tree-lights {
+      z-index: 1;
+    }
+
+    .light-string {
+      fill: none;
+      stroke: rgba(241, 209, 147, .72);
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      filter: drop-shadow(0 0 3px rgba(255, 215, 145, .5));
+    }
+
+    .tiny-light {
+      fill: #ffe3a2;
+      filter: drop-shadow(0 0 5px #ffd478);
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: lightTwinkle 2.4s ease-in-out infinite alternate;
+    }
+    .tiny-light:nth-of-type(even) { animation-delay: -1.2s; }
+
+    .tree-topper {
       position: absolute;
-      top: 24px;
+      top: 40px;
       left: 50%;
       z-index: 2;
-      padding: 0;
+      width: 150px;
+      height: 34px;
       border: 0;
       background: none;
       color: #ffe3a2;
@@ -145,19 +166,49 @@
       animation: starGlow 2.8s ease-in-out infinite;
     }
 
+    .tree-topper:focus-visible, .ornament:focus-visible {
+      outline: 2px solid #fff3d4;
+      outline-offset: 4px;
+    }
+
+    .tree-topper:hover {
+      filter: drop-shadow(0 0 21px rgba(255, 216, 139, 1));
+    }
+
     .ornament {
       position: absolute;
       z-index: 2;
       width: 19px;
       height: 19px;
       padding: 0;
-      border: 1px solid rgba(255, 244, 216, .65);
+      border: 1px solid rgba(255, 244, 216, .72);
       border-radius: 50%;
       cursor: pointer;
-      box-shadow: inset -4px -4px 7px rgba(0, 0, 0, .24), 0 0 14px currentColor;
-      transition: transform .2s ease, box-shadow .2s ease;
+      box-shadow: inset -4px -4px 7px rgba(0, 0, 0, .25), 0 0 12px currentColor;
+      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
     }
-    .ornament:hover { transform: scale(1.35); box-shadow: 0 0 22px currentColor; }
+    .ornament::before {
+      position: absolute;
+      top: -4px;
+      left: 6px;
+      width: 5px;
+      height: 4px;
+      border: 1px solid rgba(255, 245, 220, .65);
+      border-bottom: 0;
+      border-radius: 3px 3px 0 0;
+      content: "";
+    }
+    .ornament::after {
+      position: absolute;
+      top: 3px;
+      left: 4px;
+      width: 5px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .72);
+      content: "";
+    }
+    .ornament:hover { transform: scale(1.35); box-shadow: 0 0 22px currentColor; filter: brightness(1.2); }
     .o1 { top: 137px; left: 111px; background: #d18168; color: #d18168; }
     .o2 { top: 176px; left: 181px; width: 16px; height: 16px; background: #e8c77d; color: #e8c77d; }
     .o3 { top: 209px; left: 91px; width: 17px; height: 17px; background: #d18168; color: #d18168; }
@@ -166,20 +217,6 @@
     .o6 { top: 293px; left: 205px; width: 17px; height: 17px; background: #e8c77d; color: #e8c77d; }
     .o7 { top: 320px; left: 75px; width: 15px; height: 15px; background: #e8c77d; color: #e8c77d; }
     .o8 { top: 331px; left: 157px; width: 17px; height: 17px; background: #d18168; color: #d18168; }
-
-    .garland {
-      position: absolute;
-      z-index: 1;
-      width: 110px;
-      height: 70px;
-      left: 85px;
-      top: 181px;
-      border-bottom: 1px solid rgba(242, 207, 138, .67);
-      border-radius: 50%;
-      transform: rotate(29deg);
-      pointer-events: none;
-    }
-    .garland.two { top: 252px; left: 62px; width: 156px; transform: rotate(27deg); }
 
     .ground {
       position: absolute;
@@ -313,6 +350,10 @@
       0%, 100% { filter: drop-shadow(0 0 9px rgba(255, 216, 139, .7)); }
       50% { filter: drop-shadow(0 0 20px rgba(255, 216, 139, 1)); }
     }
+    @keyframes lightTwinkle {
+      from { opacity: .58; transform: scale(.8); }
+      to { opacity: 1; transform: scale(1.2); }
+    }
 
     @media (max-height: 760px) {
       .page { padding-top: 22px; }
@@ -336,13 +377,42 @@
       <div class="halo"></div>
       <div class="ground"></div>
       <div class="tree">
-        <div class="tree-layer layer-one"></div>
-        <div class="tree-layer layer-two"></div>
-        <div class="tree-layer layer-three"></div>
-        <div class="garland"></div>
-        <div class="garland two"></div>
-        <div class="tree-trunk"></div>
-        <button class="top-star" type="button" aria-label="点亮树顶星星" data-wish="愿你的心里，永远有一束光。">✦</button>
+        <svg class="tree-art" viewBox="0 0 280 390" aria-hidden="true">
+          <defs>
+            <linearGradient id="pineGradient" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#759779"></stop>
+              <stop offset=".48" stop-color="#426e55"></stop>
+              <stop offset="1" stop-color="#234b3d"></stop>
+            </linearGradient>
+            <linearGradient id="barkGradient" x1="0" x2="1">
+              <stop offset="0" stop-color="#503a30"></stop>
+              <stop offset=".5" stop-color="#9a7150"></stop>
+              <stop offset="1" stop-color="#49352c"></stop>
+            </linearGradient>
+          </defs>
+          <path d="M140 26 C131 44 118 59 96 70 C109 72 120 68 130 61 C119 81 101 96 78 109 C94 111 108 105 119 97 C104 119 82 137 54 151 C74 153 92 146 107 135 C90 162 65 179 33 194 C58 197 79 188 99 173 C79 201 52 218 17 233 C47 237 73 228 98 208 C78 237 48 257 12 275 C48 278 79 267 105 246 C88 273 66 293 39 310 L111 310 L116 356 L164 356 L169 310 L241 310 C214 293 192 273 175 246 C201 267 232 278 268 275 C232 257 202 237 182 208 C207 228 233 237 263 233 C228 218 201 201 181 173 C201 188 222 197 247 194 C215 179 190 162 173 135 C188 146 206 153 226 151 C198 137 176 119 161 97 C172 105 186 111 202 109 C179 96 161 81 150 61 C160 68 171 72 184 70 C162 59 149 44 140 26Z" class="tree-needles"></path>
+          <path d="M140 74 C133 106 119 129 98 147 M140 105 C153 137 173 157 199 171 M140 142 C121 177 97 197 67 213 M140 177 C161 208 191 228 226 245 M140 215 C114 249 85 270 51 289 M140 244 C165 272 193 291 223 303" class="branch-detail"></path>
+          <path d="M125 356 H155 L161 379 H119Z" fill="url(#barkGradient)"></path>
+          <path d="M132 359 L128 376 M144 358 L147 377" stroke="rgba(255,225,182,.24)" stroke-width="2"></path>
+        </svg>
+        <svg class="tree-lights" viewBox="0 0 280 390" aria-hidden="true">
+          <path class="light-string" d="M91 111 C151 119 198 139 192 163 C185 188 104 190 84 216 C63 242 120 255 183 264 C229 272 205 296 165 309 C129 321 91 328 91 343"></path>
+          <circle class="tiny-light" cx="105" cy="114" r="2.4"></circle>
+          <circle class="tiny-light" cx="133" cy="118" r="2.4"></circle>
+          <circle class="tiny-light" cx="163" cy="126" r="2.4"></circle>
+          <circle class="tiny-light" cx="188" cy="142" r="2.4"></circle>
+          <circle class="tiny-light" cx="179" cy="178" r="2.4"></circle>
+          <circle class="tiny-light" cx="144" cy="187" r="2.4"></circle>
+          <circle class="tiny-light" cx="107" cy="197" r="2.4"></circle>
+          <circle class="tiny-light" cx="75" cy="231" r="2.4"></circle>
+          <circle class="tiny-light" cx="108" cy="250" r="2.4"></circle>
+          <circle class="tiny-light" cx="151" cy="258" r="2.4"></circle>
+          <circle class="tiny-light" cx="194" cy="267" r="2.4"></circle>
+          <circle class="tiny-light" cx="183" cy="301" r="2.4"></circle>
+          <circle class="tiny-light" cx="144" cy="316" r="2.4"></circle>
+          <circle class="tiny-light" cx="99" cy="332" r="2.4"></circle>
+        </svg>
+        <button class="tree-topper" type="button" aria-label="点亮树顶星星" data-wish="愿你的心里，永远有一束光。">★</button>
         <button class="ornament o1" type="button" aria-label="红色圣诞装饰" data-wish="愿你被爱包围，也自在地做自己。"></button>
         <button class="ornament o2" type="button" aria-label="金色圣诞装饰" data-wish="愿你期待的好消息，正在路上。"></button>
         <button class="ornament o3" type="button" aria-label="红色圣诞装饰" data-wish="愿平凡日子里，也有闪闪发光的小事。"></button>
@@ -428,7 +498,7 @@
       toastTimer = setTimeout(() => toast.classList.remove("show"), 2300);
     }
 
-    document.querySelectorAll(".ornament, .top-star").forEach((ornament) => {
+    document.querySelectorAll(".ornament, .tree-topper").forEach((ornament) => {
       ornament.addEventListener("click", () => {
         const card = document.querySelector("#wishCard");
         card.textContent = ornament.dataset.wish;
