@@ -607,9 +607,11 @@
     .modal.open { opacity: 1; visibility: visible; }
     .letter {
       position: relative;
-      width: min(440px, 100%);
-      padding: 34px 27px 28px;
-      overflow: hidden;
+      width: min(490px, 100%);
+      max-height: min(92svh, 820px);
+      padding: 30px 26px 26px;
+      overflow-x: hidden;
+      overflow-y: auto;
       border: 1px solid rgba(244, 215, 162, .52);
       border-radius: 14px;
       background:
@@ -621,6 +623,72 @@
       transition: transform .25s ease;
     }
     .modal.open .letter { transform: translateY(0) scale(1); }
+    .cake-kicker {
+      position: relative;
+      z-index: 1;
+      margin: 0 0 6px;
+      color: #947650;
+      font-size: 10px;
+      letter-spacing: .24em;
+    }
+    .cake-stage {
+      position: relative;
+      display: grid;
+      min-height: 255px;
+      place-items: center;
+      margin: 6px -9px 13px;
+      overflow: hidden;
+      border: 1px solid rgba(188, 145, 84, .19);
+      border-radius: 14px;
+      background:
+        radial-gradient(ellipse at 50% 77%, rgba(201, 140, 94, .17), transparent 49%),
+        radial-gradient(circle at 50% 45%, rgba(255, 255, 255, .76), rgba(251, 239, 215, .28) 66%);
+    }
+    .cake-glow {
+      position: absolute;
+      top: 28px;
+      left: 50%;
+      width: 180px;
+      height: 150px;
+      border-radius: 50%;
+      background: rgba(255, 208, 122, .22);
+      filter: blur(28px);
+      transform: translateX(-50%);
+      animation: cakeGlow 3s ease-in-out infinite alternate;
+    }
+    .cake-art {
+      position: relative;
+      z-index: 1;
+      width: min(370px, 98%);
+      height: 250px;
+      overflow: visible;
+      filter: drop-shadow(0 11px 9px rgba(111, 73, 47, .16));
+      animation: cakeArrive .8s cubic-bezier(.2, .8, .2, 1) both;
+    }
+    .cake-sparkle {
+      position: absolute;
+      z-index: 2;
+      color: #c28b4d;
+      font-size: 18px;
+      text-shadow: 0 0 12px rgba(240, 190, 113, .8);
+      animation: skyTwinkle 1.7s ease-in-out infinite alternate;
+    }
+    .cake-sparkle.one { top: 40px; left: 15%; }
+    .cake-sparkle.two { top: 74px; right: 14%; animation-delay: -.8s; }
+    .cake-sparkle.three { right: 23%; bottom: 34px; font-size: 13px; animation-delay: -1.2s; }
+    .cake-caption {
+      position: relative;
+      z-index: 1;
+      margin: 0 0 10px;
+      color: #7d5640;
+      font-size: 12px;
+      letter-spacing: .1em;
+    }
+    @media (max-width: 600px) {
+      .letter { padding: 27px 19px 22px; }
+      .cake-stage { min-height: 205px; }
+      .cake-art { height: 197px; }
+    }
     .letter::after {
       position: absolute;
       right: -30px;
@@ -644,11 +712,22 @@
       font-size: 25px;
     }
     .letter-kicker { color: #947650; font-size: 10px; letter-spacing: .25em; }
-    .letter h2 { margin: 13px 0 15px; font-size: 23px; font-weight: 400; }
-    .letter p { margin: 0; font-size: 15px; line-height: 1.95; }
-    .letter-signoff { margin: 18px 0 22px; color: #947650; font-size: 12px; text-align: right; }
-    .letter-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .letter h2 { position: relative; z-index: 1; margin: 9px 0 12px; font-size: 23px; font-weight: 400; }
+    .letter p { position: relative; z-index: 1; margin: 0; font-size: 14px; line-height: 1.85; }
+    .letter-signoff { position: relative; z-index: 1; margin: 12px 0 16px; color: #947650; font-size: 12px; text-align: right; }
+    .letter-actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; }
     .letter-actions button { min-height: 39px; flex: 1; padding: 0 12px; font-size: 12px; }
+    .letter-actions .secondary {
+      border-color: rgba(91, 103, 85, .3);
+      background: rgba(99, 119, 90, .09);
+      color: #4b5c4e;
+    }
+    .letter-actions .secondary:hover { background: rgba(99, 119, 90, .16); }
+    @keyframes cakeArrive {
+      from { opacity: 0; transform: translateY(22px) scale(.86); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes cakeGlow { from { opacity: .58; transform: translateX(-50%) scale(.9); } to { opacity: 1; transform: translateX(-50%) scale(1.12); } }
 
     .toast {
       position: fixed;
@@ -659,12 +738,14 @@
       width: fit-content;
       max-width: calc(100vw - 36px);
       margin: auto;
-      padding: 11px 18px;
+      padding: 12px 19px;
       border: 1px solid rgba(255, 221, 158, .36);
-      border-radius: 99px;
+      border-radius: 18px;
       background: rgba(22, 38, 52, .94);
       color: #fff1d2;
       font-size: 13px;
+      line-height: 1.65;
+      text-align: center;
       opacity: 0;
       pointer-events: none;
       transform: translateY(8px);
@@ -852,13 +933,65 @@
   <div class="modal" id="letterModal" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
     <article class="letter">
       <button class="close" id="closeLetter" type="button" aria-label="关闭祝福信">×</button>
-      <div class="letter-kicker">A LITTLE LETTER FOR YOU</div>
+      <div class="cake-kicker">A SWEET CHRISTMAS SURPRISE</div>
+      <div class="cake-stage" role="img" aria-label="一整个红润苹果装饰的奶油苹果蛋糕">
+        <div class="cake-glow"></div>
+        <span class="cake-sparkle one" aria-hidden="true">✦</span>
+        <span class="cake-sparkle two" aria-hidden="true">✧</span>
+        <span class="cake-sparkle three" aria-hidden="true">✦</span>
+        <svg class="cake-art" viewBox="0 0 340 220" aria-hidden="true">
+          <defs>
+            <linearGradient id="cakeSide" x1="0" y1="0" x2="0.8" y2="1">
+              <stop offset="0" stop-color="#f8e2bb"></stop>
+              <stop offset=".55" stop-color="#eccb98"></stop>
+              <stop offset="1" stop-color="#dcae78"></stop>
+            </linearGradient>
+            <linearGradient id="cakeCream" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fffdf1"></stop>
+              <stop offset="1" stop-color="#f3e5c7"></stop>
+            </linearGradient>
+            <linearGradient id="appleRed" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#e97d68"></stop>
+              <stop offset=".58" stop-color="#c94645"></stop>
+              <stop offset="1" stop-color="#9f3440"></stop>
+            </linearGradient>
+            <linearGradient id="cakePlate" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fffdf0"></stop>
+              <stop offset="1" stop-color="#d9c7a6"></stop>
+            </linearGradient>
+          </defs>
+          <ellipse cx="170" cy="183" rx="119" ry="15" fill="rgba(116,76,45,.13)"></ellipse>
+          <path d="M47 164 Q170 151 293 164 L282 179 Q170 196 58 179Z" fill="url(#cakePlate)" stroke="#d3bd98" stroke-width="2"></path>
+          <ellipse cx="170" cy="164" rx="123" ry="17" fill="#fff9e8" stroke="#dac6a4" stroke-width="2"></ellipse>
+          <path d="M66 103 C66 87 274 87 274 103 L265 153 C263 168 77 168 75 153Z" fill="url(#cakeSide)" stroke="#d3ae7e" stroke-width="1.5"></path>
+          <path d="M70 117 C90 123 99 114 116 119 C134 125 142 116 158 120 C179 125 191 115 207 120 C229 126 245 115 270 119 L266 139 C254 143 252 153 240 153 C224 153 228 137 214 138 C201 139 207 153 192 155 C177 156 180 140 166 141 C150 141 153 155 139 155 C122 155 126 139 112 139 C99 139 103 151 89 151 C79 151 77 145 73 141Z" fill="url(#cakeCream)"></path>
+          <ellipse cx="170" cy="103" rx="105" ry="31" fill="#e6bf8c"></ellipse>
+          <ellipse cx="170" cy="98" rx="105" ry="31" fill="url(#cakeCream)" stroke="#ead9b9" stroke-width="1.5"></ellipse>
+          <path d="M101 99 C115 83 129 84 143 98 C129 109 113 110 101 99Z" fill="url(#appleRed)" stroke="#b94a45" stroke-width="1"></path>
+          <path d="M119 94 Q125 100 130 102" fill="none" stroke="#ffd99b" stroke-width="2"></path>
+          <path d="M231 100 C245 84 260 86 272 100 C261 110 245 111 231 100Z" fill="url(#appleRed)" stroke="#b94a45" stroke-width="1"></path>
+          <path d="M250 94 Q255 100 260 102" fill="none" stroke="#ffd99b" stroke-width="2"></path>
+          <path d="M137 93 C143 78 157 76 170 88 C183 76 198 79 204 93 C204 109 188 118 170 115 C152 118 137 108 137 93Z" fill="url(#appleRed)" stroke="#ac3e42" stroke-width="1.5"></path>
+          <path d="M170 86 Q166 75 171 69" fill="none" stroke="#71533b" stroke-width="4" stroke-linecap="round"></path>
+          <path d="M171 78 C183 68 194 71 198 77 C188 84 180 84 171 78Z" fill="#739267"></path>
+          <path d="M170 89 C166 98 166 106 170 112" fill="none" stroke="rgba(255,214,178,.54)" stroke-width="2"></path>
+          <circle cx="156" cy="97" r="2" fill="#f3d9ac"></circle>
+          <circle cx="183" cy="101" r="2" fill="#f3d9ac"></circle>
+          <circle cx="170" cy="126" r="4" fill="#c9544c"></circle>
+          <circle cx="164" cy="127" r="3" fill="#769368"></circle>
+          <circle cx="176" cy="127" r="3" fill="#769368"></circle>
+          <path d="M82 112 Q93 116 103 113 M238 111 Q249 116 260 112" fill="none" stroke="#fffdf2" stroke-width="3" stroke-linecap="round" opacity=".8"></path>
+          <circle cx="88" cy="134" r="2" fill="#d3a66e"></circle>
+          <circle cx="249" cy="132" r="2" fill="#d3a66e"></circle>
+        </svg>
+      </div>
+      <p class="cake-caption">为你准备的一整个 · 苹果奶油蛋糕</p>
       <h2 id="letterTitle">亲爱的你，圣诞快乐</h2>
-      <p id="letterMessage">愿你在这个冬天，收到惦念已久的消息，遇见温柔真诚的人。愿忙碌有回响，等待有答案，平凡的日子也藏着值得期待的小小惊喜。</p>
+      <p id="letterMessage">愿这份甜甜的苹果蛋糕，把冬日的温柔送到你手心。愿你在新的一年，平安喜乐、心想事成；每个认真生活的日子，都有甜蜜回响。</p>
       <div class="letter-signoff">愿你平安喜乐 · 今夜与每一天</div>
       <div class="letter-actions">
         <button class="secondary" id="anotherWish" type="button">再抽一份祝福</button>
-        <button class="primary" id="shareButton" type="button">复制链接分享</button>
+        <button class="primary" id="shareButton" type="button">分享这份甜蜜</button>
       </div>
     </article>
   </div>
@@ -874,6 +1007,13 @@
       "愿新的一年，心里有光，脚下有路，身边有爱。愿你走过的每一段路，都通向更喜欢的自己。",
       "愿你在寒冷里仍被温暖拥抱，在平常里也能发现闪光。圣诞快乐，愿所有美好如期而至。",
       "愿远方的朋友平安，眼前的日子明亮，未完成的心愿都有新的开始。愿你永远相信，温柔值得等待。"
+    ];
+    const starWishes = [
+      "愿你心有暖阳，走过的每个冬天都有人惦念。",
+      "愿所盼皆有回音，所行皆有温柔相伴。",
+      "愿生活像苹果蛋糕一样，甜蜜丰盛，恰到好处。",
+      "愿新的一年有勇气奔赴热爱，也有时间享受生活。",
+      "愿平安喜乐常伴左右，每个心愿都慢慢实现。"
     ];
     let snowEnabled = !reducedMotion;
     let soundEnabled = false;
@@ -948,20 +1088,22 @@
       oscillator.stop(audioContext.currentTime + .45);
     }
 
-    function setProgress() {
+    function setProgress(blessing = "") {
       document.querySelector("#foundCount").textContent = String(found);
       document.querySelector("#progressFill").style.width = `${found * 20}%`;
       document.querySelector(".progress-track").setAttribute("aria-valuenow", String(found));
       if (found === 5) {
         document.querySelector("#progressTitle").textContent = "圣诞奇迹已点亮";
-        document.querySelector("#progressNote").textContent = "你收集齐了所有祝福，树顶的礼物正在等你。";
+        document.querySelector("#progressNote").textContent = blessing || "你收集齐了所有祝福，树顶的礼物正在等你。";
         document.querySelector("#giftButton").disabled = false;
         document.querySelector("#giftButton").textContent = "打开你的圣诞礼物";
         document.querySelector("#topper").disabled = false;
         document.querySelector("#topper").setAttribute("aria-label", "打开你的圣诞礼物");
         document.querySelector(".scene").classList.add("complete");
       } else {
-        document.querySelector("#progressNote").textContent = `还差 ${5 - found} 颗星星，继续寻找藏在树枝间的祝福。`;
+        document.querySelector("#progressNote").textContent = blessing || (found === 0
+          ? "轻点圣诞树上闪闪发光的星星，把祝福收进口袋。"
+          : `还差 ${5 - found} 颗星星，继续寻找藏在树枝间的祝福。`);
       }
     }
 
@@ -978,9 +1120,10 @@
         star.setAttribute("aria-pressed", "true");
         star.setAttribute("aria-label", `已找到第${index + 1}颗祝福星星`);
         found += 1;
-        setProgress();
+        const blessing = starWishes[index];
+        setProgress(blessing);
         chime();
-        toast(found === 5 ? "五颗星星都亮了！圣诞礼物已解锁 ✨" : "找到一颗祝福星星！✨");
+        toast(found === 5 ? `${blessing} 五颗星星都亮了，苹果蛋糕礼物已解锁！` : blessing);
       });
     });
 
